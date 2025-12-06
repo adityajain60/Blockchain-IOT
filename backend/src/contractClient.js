@@ -2,7 +2,8 @@
 // Connects to deployed IoTRegistrationAuthentication contract using ethers.js
 
 const { ethers } = require("ethers");
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, "../../.env") });
 
 console.log("Contract Address:", process.env.CONTRACT_ADDRESS);
 const provider = new ethers.JsonRpcProvider(process.env.RPC_URL);

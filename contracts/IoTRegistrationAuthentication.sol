@@ -17,8 +17,16 @@ contract IoTRegistrationAuthentication {
         string ipfsCID;
     }
 
+    struct User {
+        bool isRegistered;
+        bool isAuthenticated;
+        bytes32 registrationToken;
+        string name;
+    }
+
     mapping(address => Gateway) public gateways;
     mapping(address => Device) public devices;
+    mapping(address => User) public users;
 
     address public owner;
 
@@ -60,5 +68,28 @@ contract IoTRegistrationAuthentication {
 
     function getCID(address deviceAddr) public view returns (string memory) {
         return devices[deviceAddr].ipfsCID;
+    }
+
+    // User registration and authentication functions
+    function registerUser(
+        address userAddr,
+        bytes32 registrationToken,
+        string memory userName
+    ) public {
+        users[userAddr] = User(true, false, registrationToken, userName);
+    }
+
+    function authenticateUser(address userAddr, bytes32 authToken) public returns (bool) {
+        require(users[userAddr].isRegistered, "User not registered");
+        if (users[userAddr].registrationToken == authToken) {
+            users[userAddr].isAuthenticated = true;
+            return true;
+        }
+        return false;
+    }
+
+    function getUserInfo(address userAddr) public view returns (bool, bool, string memory) {
+        User memory user = users[userAddr];
+        return (user.isRegistered, user.isAuthenticated, user.name);
     }
 }

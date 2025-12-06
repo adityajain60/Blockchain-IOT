@@ -33,7 +33,28 @@ async function registerGateway(gwAddress, gatewayName, gatewayLoc) {
   console.log("Register Gateway:", res.data);
 }
 
-module.exports = { registerDevice, authenticateDevice, registerGateway };
+async function storeData(devAddress, sensorData) {
+  const res = await axios.post(`${GATEWAY_URL}/device/storeData`, {
+    devAddress,
+    sensorData,
+  });
+  console.log("Store Data:", res.data);
+}
+
+async function getData(devAddress) {
+  const res = await axios.post(`${GATEWAY_URL}/device/getData`, {
+    devAddress,
+  });
+  console.log("Retrieve Data:", res.data);
+}
+
+module.exports = {
+  registerDevice,
+  authenticateDevice,
+  registerGateway,
+  storeData,
+  getData,
+};
 
 if (require.main === module) {
   const args = process.argv.slice(2);
@@ -53,6 +74,14 @@ if (require.main === module) {
   } else if (args[0] === "registerGateway") {
     // node device.js registerGateway <gwAddress> <lat> <lon>
     registerGateway(args[1], args[2], args[3]);
+  } else if (args[0] === "storeData") {
+    // node device.js storeData <devAddress> <jsonData>
+    const devAddress = args[1];
+    const sensorData = JSON.parse(args[2]);
+    storeData(devAddress, sensorData);
+  } else if (args[0] === "getData") {
+    // node device.js getData <devAddress>
+    getData(args[1]);
   } else {
     console.log("Usage:");
     console.log(
@@ -60,5 +89,9 @@ if (require.main === module) {
     );
     console.log("  node device.js auth <devAddress> <deviceId> <deviceLoc>");
     console.log("  node device.js registerGateway <gwAddress> <lat> <lon>");
+    console.log(
+      '  node device.js storeData <devAddress> \'{"temp":25,"humidity":60}\''
+    );
+    console.log("  node device.js getData <devAddress>");
   }
 }

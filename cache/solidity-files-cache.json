@@ -2,8 +2,8 @@
   "_format": "hh-sol-cache-2",
   "files": {
     "D:\\1. Projects\\BTP\\Project\\contracts\\IoTRegistrationAuthentication.sol": {
-      "lastModificationDate": 1757859736275,
-      "contentHash": "ea8d8a1332d3ba6032695042cc7de78c",
+      "lastModificationDate": 1765018626381,
+      "contentHash": "37726bc0ee14a58f86131d9dcde41211",
       "sourceName": "contracts/IoTRegistrationAuthentication.sol",
       "solcConfig": {
         "version": "0.8.20",

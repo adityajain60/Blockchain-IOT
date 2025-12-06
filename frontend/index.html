@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IoT Blockchain Authentication - Complete Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <h1 class="nav-title">IoT Blockchain Authentication</h1>
+        <ul class="nav-menu">
+          <li>
+            <a href="#" class="nav-link active" data-page="admin">Gateway</a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-page="device">Device</a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-page="ipfs">IPFS Storage</a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-page="user">User Management</a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-page="metrics">Metrics</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Gateway Management Page -->
+    <div id="admin-page" class="page active">
+      <div class="container">
+        <h2 class="page-title">Gateway Registration</h2>
+
+        <div class="card">
+          <h3>Register New Gateway</h3>
+          <form id="gateway-form">
+            <div class="form-group">
+              <label for="gw-address">Gateway Address</label>
+              <input type="text" id="gw-address" placeholder="0x..." required />
+              <small
+                >Ethereum address of the gateway (42 characters starting with
+                0x)</small
+              >
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="gw-lat">Latitude</label>
+                <input type="number" id="gw-lat" placeholder="1234" required />
+              </div>
+              <div class="form-group">
+                <label for="gw-lon">Longitude</label>
+                <input type="number" id="gw-lon" placeholder="5678" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-text">Register Gateway</span>
+              <span class="spinner" style="display: none"></span>
+            </button>
+          </form>
+
+          <div id="gateway-result" class="result" style="display: none"></div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Test Values</h3>
+          <div class="test-values">
+            <p>
+              <strong>Gateway Address:</strong>
+              <code>0x6b68694C1cEA79Bf8F7EA2a942Adb517657556Be</code>
+            </p>
+            <p><strong>Latitude:</strong> <code>1234</code></p>
+            <p><strong>Longitude:</strong> <code>5678</code></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Device Management Page -->
+    <div id="device-page" class="page">
+      <div class="container">
+        <h2 class="page-title">Device Management</h2>
+
+        <!-- Device Registration Section -->
+        <div class="card">
+          <h3>Register New IoT Device</h3>
+          <form id="device-form">
+            <div class="form-group">
+              <label for="dev-address">Device Address</label>
+              <input
+                type="text"
+                id="dev-address"
+                placeholder="0x..."
+                required
+              />
+              <small>Ethereum address of the IoT device</small>
+            </div>
+
+            <div class="form-group">
+              <label for="dev-gateway">Gateway Address</label>
+              <input
+                type="text"
+                id="dev-gateway"
+                placeholder="0x..."
+                required
+              />
+              <small
+                >Address of the registered gateway (must be registered
+                first)</small
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="dev-id">Device ID</label>
+              <input type="text" id="dev-id" placeholder="device001" required />
+              <small>Unique identifier for the device</small>
+            </div>
+
+            <div class="form-group">
+              <label for="dev-location">Device Location</label>
+              <input
+                type="text"
+                id="dev-location"
+                placeholder="1234,5678"
+                required
+              />
+              <small>Location coordinates or identifier</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-text">Register Device</span>
+              <span class="spinner" style="display: none"></span>
+            </button>
+          </form>
+
+          <div id="device-result" class="result" style="display: none"></div>
+        </div>
+
+        <!-- Device Authentication Section -->
+        <div class="card">
+          <h3>Authenticate IoT Device</h3>
+          <form id="auth-form">
+            <div class="form-group">
+              <label for="auth-address">Device Address</label>
+              <input
+                type="text"
+                id="auth-address"
+                placeholder="0x..."
+                required
+              />
+              <small>Ethereum address of the device to authenticate</small>
+            </div>
+
+            <div class="form-group">
+              <label for="auth-id">Device ID</label>
+              <input
+                type="text"
+                id="auth-id"
+                placeholder="device001"
+                required
+              />
+              <small>Device ID used during registration</small>
+            </div>
+
+            <div class="form-group">
+              <label for="auth-location">Device Location</label>
+              <input
+                type="text"
+                id="auth-location"
+                placeholder="1234,5678"
+                required
+              />
+              <small>Location used during registration</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-text">Authenticate Device</span>
+              <span class="spinner" style="display: none"></span>
+            </button>
+          </form>
+
+          <div id="auth-result" class="result" style="display: none"></div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Test Values</h3>
+          <div class="test-values">
+            <p>
+              <strong>Device Address:</strong>
+              <code>0xF06E2F86722B5AD126f6a2331a69B14632391f4d</code>
+            </p>
+            <p>
+              <strong>Gateway Address:</strong>
+              <code>0x6b68694C1cEA79Bf8F7EA2a942Adb517657556Be</code>
+            </p>
+            <p><strong>Device ID:</strong> <code>device001</code></p>
+            <p><strong>Location:</strong> <code>1234,5678</code></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IPFS Storage Page -->
+    <div id="ipfs-page" class="page">
+      <div class="container">
+        <h2 class="page-title">IPFS Data Storage</h2>
+        <p class="subtitle">Store and retrieve device sensor data</p>
+
+        <!-- Store Data Section -->
+        <div class="card">
+          <h3>Store Sensor Data</h3>
+          <form id="store-form">
+            <div class="form-group">
+              <label for="store-address">Device Address</label>
+              <input
+                type="text"
+                id="store-address"
+                placeholder="0x..."
+                required
+              />
+              <small>Ethereum address of the device</small>
+            </div>
+
+            <div class="form-group">
+              <label for="sensor-data">Sensor Data (JSON)</label>
+              <textarea
+                id="sensor-data"
+                rows="6"
+                placeholder='{"temperature": 25, "humidity": 60, "timestamp": "2025-12-06T10:30:00Z"}'
+                required
+              ></textarea>
+              <small>Enter sensor data in JSON format</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-text">Upload to IPFS</span>
+              <span class="spinner" style="display: none"></span>
+            </button>
+          </form>
+
+          <div id="store-result" class="result" style="display: none"></div>
+        </div>
+
+        <!-- Retrieve Data Section -->
+        <div class="card">
+          <h3>Retrieve Sensor Data</h3>
+          <form id="retrieve-form">
+            <div class="form-group">
+              <label for="retrieve-address">Device Address</label>
+              <input
+                type="text"
+                id="retrieve-address"
+                placeholder="0x..."
+                required
+              />
+              <small>Ethereum address of the device</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-text">Retrieve from IPFS</span>
+              <span class="spinner" style="display: none"></span>
+            </button>
+          </form>
+
+          <div id="retrieve-result" class="result" style="display: none"></div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Test Values</h3>
+          <div class="test-values">
+            <p>
+              <strong>Device Address:</strong>
+              <code>0xF06E2F86722B5AD126f6a2331a69B14632391f4d</code>
+            </p>
+            <button
+              onclick="fillIPFSTestData()"
+              class="btn"
+              style="margin-top: 10px"
+            >
+              Fill Test Data
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Management Page -->
+    <div id="user-page" class="page">
+      <div class="container">
+        <h2 class="page-title">👤 User Management</h2>
+        <p class="subtitle">
+          Register and authenticate users for data access control
+        </p>
+
+        <!-- User Registration Section -->
+        <div class="card">
+          <h3>Register User</h3>
+          <form id="user-register-form">
+            <div class="form-group">
+              <label for="user-address">User Address</label>
+              <input
+                type="text"
+                id="user-address"
+                placeholder="0x..."
+                required
+              />
+              <small>Ethereum address of the user</small>
+            </div>
+
+            <div class="form-group">
+              <label for="user-name">User Name</label>
+              <input
+                type="text"
+                id="user-name"
+                placeholder="John Doe"
+                required
+              />
+              <small>Full name of the user</small>
+            </div>
+
+            <div class="form-group">
+              <label for="user-email">User Email</label>
+              <input
+                type="email"
+                id="user-email"
+                placeholder="user@example.com"
+                required
+              />
+              <small>Email address for notifications</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-text">Register User</span>
+              <span class="spinner" style="display: none"></span>
+            </button>
+          </form>
+
+          <div
+            id="user-register-result"
+            class="result"
+            style="display: none"
+          ></div>
+        </div>
+
+        <!-- User Authentication Section -->
+        <div class="card">
+          <h3>Authenticate User</h3>
+          <form id="user-auth-form">
+            <div class="form-group">
+              <label for="auth-user-address">User Address</label>
+              <input
+                type="text"
+                id="auth-user-address"
+                placeholder="0x..."
+                required
+              />
+              <small>Ethereum address of the user</small>
+            </div>
+
+            <div class="form-group">
+              <label for="auth-user-name">User Name</label>
+              <input
+                type="text"
+                id="auth-user-name"
+                placeholder="John Doe"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="auth-user-email">User Email</label>
+              <input
+                type="email"
+                id="auth-user-email"
+                placeholder="user@example.com"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-text">Authenticate User</span>
+              <span class="spinner" style="display: none"></span>
+            </button>
+          </form>
+
+          <div id="user-auth-result" class="result" style="display: none"></div>
+        </div>
+
+        <!-- User Info Section -->
+        <div class="card">
+          <h3>Get User Info</h3>
+          <form id="user-info-form">
+            <div class="form-group">
+              <label for="info-user-address">User Address</label>
+              <input
+                type="text"
+                id="info-user-address"
+                placeholder="0x..."
+                required
+              />
+              <small>Query user registration status</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-text">Get Info</span>
+              <span class="spinner" style="display: none"></span>
+            </button>
+          </form>
+
+          <div id="user-info-result" class="result" style="display: none"></div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Test Values</h3>
+          <div class="test-values">
+            <p>
+              <strong>User Address:</strong>
+              <code>0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199</code>
+            </p>
+            <p><strong>Name:</strong> <code>John Doe</code></p>
+            <p><strong>Email:</strong> <code>john@example.com</code></p>
+            <button
+              onclick="fillUserTestData()"
+              class="btn"
+              style="margin-top: 10px"
+            >
+              Fill Test Data
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Performance Metrics Page -->
+    <div id="metrics-page" class="page">
+      <div class="container">
+        <h2 class="page-title">Performance Metrics</h2>
+        <p class="subtitle">System performance and transaction costs</p>
+
+        <div class="card">
+          <h3>System Metrics</h3>
+          <button onclick="loadMetrics()" class="btn btn-primary">
+            <span class="btn-text">Load Latest Metrics</span>
+          </button>
+
+          <div
+            id="metrics-result"
+            class="result"
+            style="display: none; margin-top: 20px"
+          ></div>
+        </div>
+
+        <div class="card">
+          <h3>Tracked Information</h3>
+          <div class="test-values">
+            <p><strong>Operations:</strong></p>
+            <ul style="list-style: disc; margin-left: 20px">
+              <li>Gateway Registration</li>
+              <li>Device Registration and Authentication</li>
+              <li>User Registration and Authentication</li>
+              <li>IPFS Data Storage and Retrieval</li>
+            </ul>
+            <p style="margin-top: 15px">
+              <strong>Metrics:</strong>
+            </p>
+            <ul style="list-style: disc; margin-left: 20px">
+              <li>Average execution time</li>
+              <li>Gas used per transaction</li>
+              <li>Gas price in Gwei</li>
+              <li>Transaction costs in ETH</li>
+              <li>Total operations count</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+      // IPFS test data helper
+      function fillIPFSTestData() {
+        document.getElementById("store-address").value =
+          "0xF06E2F86722B5AD126f6a2331a69B14632391f4d";
+        document.getElementById("sensor-data").value = JSON.stringify(
+          {
+            temperature: 25,
+            humidity: 60,
+            timestamp: new Date().toISOString(),
+          },
+          null,
+          2
+        );
+      }
+
+      // User test data helpers
+      function fillUserTestData() {
+        // For registration
+        const userAddr = document.getElementById("user-address");
+        const userName = document.getElementById("user-name");
+        const userEmail = document.getElementById("user-email");
+        if (userAddr)
+          userAddr.value = "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199";
+        if (userName) userName.value = "John Doe";
+        if (userEmail) userEmail.value = "john@example.com";
+
+        // For authentication
+        const authAddr = document.getElementById("auth-user-address");
+        const authName = document.getElementById("auth-user-name");
+        const authEmail = document.getElementById("auth-user-email");
+        if (authAddr)
+          authAddr.value = "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199";
+        if (authName) authName.value = "John Doe";
+        if (authEmail) authEmail.value = "john@example.com";
+
+        // For info
+        const infoAddr = document.getElementById("info-user-address");
+        if (infoAddr)
+          infoAddr.value = "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199";
+      }
+
+      // Load performance metrics
+      async function loadMetrics() {
+        const resultDiv = document.getElementById("metrics-result");
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = "<p>Loading metrics...</p>";
+
+        try {
+          const response = await fetch("http://localhost:3001/metrics/summary");
+          const data = await response.json();
+
+          if (data.success) {
+            let html = "<h3>Performance Summary</h3>";
+            const metrics = data.metrics;
+
+            for (const [operation, stats] of Object.entries(metrics)) {
+              html += `
+                <div style="border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px;">
+                  <h4 style="margin-top: 0; color: #333;">${operation
+                    .replace(/([A-Z])/g, " $1")
+                    .trim()}</h4>
+                  <p><strong>Total Operations:</strong> ${stats.count}</p>
+                  <p><strong>Avg Duration:</strong> ${(
+                    stats.avgDuration / 1000
+                  ).toFixed(2)}s</p>
+                  <p><strong>Avg Gas Used:</strong> ${stats.avgGasUsed.toLocaleString()}</p>
+                  <p><strong>Avg Gas Price:</strong> ${stats.avgGasPrice.toFixed(
+                    2
+                  )} Gwei</p>
+                  <p><strong>Avg Cost:</strong> ${stats.avgCostEth.toFixed(
+                    6
+                  )} ETH</p>
+                </div>
+              `;
+            }
+
+            resultDiv.innerHTML = html;
+            resultDiv.className = "result success";
+          } else {
+            resultDiv.innerHTML = "<p>Failed to load metrics</p>";
+            resultDiv.className = "result error";
+          }
+        } catch (error) {
+          resultDiv.innerHTML = `<p>Error: ${error.message}</p>`;
+          resultDiv.className = "result error";
+        }
+      }
+    </script>
+  </body>
+</html>

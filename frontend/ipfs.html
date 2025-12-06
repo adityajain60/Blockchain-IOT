@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IoT Data Storage - IPFS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">Admin Dashboard</a>
+      <a href="index.html#register-page">Device Registration</a>
+      <a href="index.html#auth-page">Device Authentication</a>
+      <a href="ipfs.html" class="active">Data Storage (IPFS)</a>
+      <a href="user.html">User Management</a>
+    </nav>
+
+    <div class="container">
+      <h1>📦 IoT Data Storage (IPFS)</h1>
+      <p class="subtitle">Store and retrieve device sensor data using IPFS</p>
+
+      <!-- Store Data Section -->
+      <div class="card">
+        <h2>Store Sensor Data</h2>
+        <form id="store-form">
+          <div class="form-group">
+            <label>Device Address:</label>
+            <input
+              type="text"
+              id="store-address"
+              placeholder="0x..."
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Sensor Data (JSON):</label>
+            <textarea
+              id="sensor-data"
+              rows="6"
+              placeholder='{"temperature": 25, "humidity": 60, "timestamp": "2025-12-06T10:30:00Z"}'
+              required
+            ></textarea>
+            <small>Enter sensor data in JSON format</small>
+          </div>
+
+          <button type="submit" class="btn">📤 Upload to IPFS</button>
+        </form>
+
+        <!-- Quick Test Values -->
+        <div class="test-values">
+          <p><strong>Quick Test:</strong></p>
+          <button onclick="fillStoreForm()" class="btn-small">
+            Use Test Data
+          </button>
+        </div>
+
+        <div id="store-result" class="result"></div>
+      </div>
+
+      <!-- Retrieve Data Section -->
+      <div class="card">
+        <h2>Retrieve Sensor Data</h2>
+        <form id="retrieve-form">
+          <div class="form-group">
+            <label>Device Address:</label>
+            <input
+              type="text"
+              id="retrieve-address"
+              placeholder="0x..."
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn">📥 Retrieve from IPFS</button>
+        </form>
+
+        <!-- Quick Test Values -->
+        <div class="test-values">
+          <p><strong>Quick Test:</strong></p>
+          <button onclick="fillRetrieveForm()" class="btn-small">
+            Use Test Address
+          </button>
+        </div>
+
+        <div id="retrieve-result" class="result"></div>
+      </div>
+    </div>
+
+    <script src="ipfs.js"></script>
+  </body>
+</html>
